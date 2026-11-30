@@ -78,7 +78,7 @@ footer{text-align:center;color:#94a3b8;font-size:.72rem;padding:1rem}
           <li>看題目，<b>用打字寫出註釋</b>（不是選擇題）。<b>標點符號不計</b>，意思接近（約 8 成）就算對。</li>
           <li>開始答題後「註釋總表」會隱藏，且<b>禁止貼上</b>。可以用注音或手寫輸入法打字。</li>
           <li>每題有 3 次機會，3 次內答對都計分。答錯後：答案 10 個字以上的題目會<b>提示前兩個字</b>；不到 10 個字的題目<b>沒有提示</b>。</li>
-          <li>答錯 3 次會顯示課本正確註釋並跳下一題；真的不會可按「這題我不會，做下一題」（算答錯）。</li>
+          <li>答錯 3 次會顯示課本正確註釋並跳下一題；真的不會可按「這題我不會，做下一題」（算答錯）。完整作答後會上傳成績，<b>只記座號，不記姓名</b>。</li>
           <li>作答期間切換分頁、開其他 App 或離開畫面，系統會記錄次數與秒數。</li>
         </ul>
       </div>
@@ -121,6 +121,7 @@ footer{text-align:center;color:#94a3b8;font-size:.72rem;padding:1rem}
       <div style="font-size:2.4rem" id="trophy">🏆</div>
       <div class="muted" style="font-weight:800">座號：<span id="summarySeat">--</span></div>
       <div class="big" id="finalScore">--</div>
+      <p id="saveState" class="muted" style="margin-top:.35rem"></p>
       <div class="stats">
         <div class="stat"><small>答對</small><b id="statCorrect" style="color:#059669">0 題</b></div>
         <div class="stat"><small>答錯</small><b id="statWrong" style="color:#e11d48">0 題</b></div>
@@ -140,7 +141,7 @@ footer{text-align:center;color:#94a3b8;font-size:.72rem;padding:1rem}
     <button class="btn white" type="button" onclick="restartFull()">🔁 重新開始（完整重考）</button>
   </section>
 </main>
-<footer>709 國文二段註釋練習（離線作答，不上傳、不儲存任何資料）</footer>
+<footer>709 國文二段註釋練習（作答只記座號，不記姓名）</footer>
 
 <div id="listModal" class="modal hidden" onclick="if(event.target===this)closeList()">
   <div class="mbox"><div class="mhead"><h3>註釋總表（依題庫卷順序）</h3><button class="pill" type="button" onclick="closeList()">✕</button></div>
@@ -223,12 +224,83 @@ footer{text-align:center;color:#94a3b8;font-size:.72rem;padding:1rem}
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ZhushiGrader = api;
 })(typeof window !== 'undefined' ? window : this);
 </script>
+<script>window.API_URL = 'https://script.google.com/macros/s/AKfycbwdC9l8cEbwFBYeJ2XVNTNsL6rHqZ83ouZVO6pKgVk-sVXmrfuRZftdY8ymZhwg-1mdkA/exec';</script>
 <script>
 var BANK = {"title":"709 國文二段註釋打字練習","items":[{"no":1,"stem":"錢舖","target":"錢舖","stemNote":"","meaning":"舊式的銀行，也稱「錢莊」。","hasHint":false,"hint":"","accept":["舊式的銀行，也稱「錢莊」。","舊式的銀行","錢莊","古代的銀行","以前的銀行"]},{"no":2,"stem":"夥計","target":"夥計","stemNote":"","meaning":"商店中雇用的人。","hasHint":false,"hint":"","accept":["商店中雇用的人。","店裡雇用的人","店員","商店的員工","受雇的店員"]},{"no":3,"stem":"掌櫃的","target":"掌櫃的","stemNote":"","meaning":"總管店務的人。","hasHint":false,"hint":"","accept":["總管店務的人。","管理店務的人","管理商店事務的人","店長","商店的負責人"]},{"no":4,"stem":"賠小心","target":"賠小心","stemNote":"","meaning":"低聲下氣的道歉。","hasHint":false,"hint":"","accept":["低聲下氣的道歉。","低聲下氣地道歉","低聲下氣地賠罪","低聲下氣賠不是","卑微地道歉"]},{"no":5,"stem":"「不上」一點鐘","target":"不上","stemNote":"","meaning":"不到。","hasHint":false,"hint":"","accept":["不到。","不足","沒有到","不滿","未到"]},{"no":6,"stem":"一命嗚呼","target":"一命嗚呼","stemNote":"","meaning":"意指死亡。嗚呼，表示悲哀的感嘆詞，借指「人死」。","hasHint":true,"hint":"意指","accept":["意指死亡。嗚呼，表示悲哀的感嘆詞，借指「人死」。","死亡","死了","人死","死掉","去世","過世"]},{"no":7,"stem":"法號","target":"法號","stemNote":"","meaning":"佛教徒受戒時取的名字，或是死後所加的名號。","hasHint":true,"hint":"佛教","accept":["佛教徒受戒時取的名字，或是死後所加的名號。","佛教徒受戒時取的名字","死後所加的名號","出家人的名字","和尚的名字"]},{"no":8,"stem":"圓通大師","target":"圓通大師","stemNote":"","meaning":"指智慧圓融，通達事理的高僧，此暗寓諷刺的意味。","hasHint":true,"hint":"指智","accept":["指智慧圓融，通達事理的高僧，此暗寓諷刺的意味。","智慧圓融通達事理的高僧","智慧圓融通達事理的高僧暗寓諷刺","有智慧通達事理的高僧"]},{"no":9,"stem":"學而時習「之」","target":"之","stemNote":"","meaning":"代詞，它，此指已經學到的內容。","hasHint":true,"hint":"代詞","accept":["代詞，它，此指已經學到的內容。","它","已經學到的內容","學過的內容","學到的東西","所學的知識"]},{"no":10,"stem":"不亦「說」乎","target":"說","stemNote":"","meaning":"通「悅」，喜悅。","hasHint":false,"hint":"","accept":["通「悅」，喜悅。","喜悅","高興","快樂","開心","愉快","通悅"]},{"no":11,"stem":"慍","target":"慍","stemNote":"","meaning":"怨恨、生氣。","hasHint":false,"hint":"","accept":["怨恨、生氣。","怨恨","生氣","憤怒","惱怒","不高興"]},{"no":12,"stem":"不亦「君子」乎","target":"君子","stemNote":"","meaning":"此指有道德修養的人。","hasHint":false,"hint":"","accept":["此指有道德修養的人。","有道德修養的人","品德高尚的人","有德行的人"]},{"no":13,"stem":"必有我「師」焉","target":"師","stemNote":"","meaning":"指可以效法或作為警惕的對象。","hasHint":true,"hint":"指可","accept":["指可以效法或作為警惕的對象。","可以效法或作為警惕的對象","可以學習的對象","值得學習或警惕的人","老師"]},{"no":14,"stem":"有「一言」而可以終身行之者乎","target":"一言","stemNote":"","meaning":"一字。","hasHint":false,"hint":"","accept":["一字。","一個字"]},{"no":15,"stem":"「其」恕乎","target":"其","stemNote":"","meaning":"語助詞，表示猜測的語氣，相當於白話的「可能」、「大概」。","hasHint":true,"hint":"語助","accept":["語助詞，表示猜測的語氣，相當於白話的「可能」、「大概」。","語助詞表示猜測的語氣","表示猜測的語氣","猜測語氣","可能大概","大概","可能","或許"]},{"no":16,"stem":"其「恕」乎","target":"恕","stemNote":"","meaning":"推己及人，即以同理心對待他人。","hasHint":true,"hint":"推己","accept":["推己及人，即以同理心對待他人。","推己及人","以同理心對待他人","將心比心","用同理心對待別人"]},{"no":17,"stem":"疆土","target":"疆土","stemNote":"","meaning":"國家的領土。","hasHint":false,"hint":"","accept":["國家的領土。","國土","領土","國家的土地"]},{"no":18,"stem":"巷「弄」","target":"弄","stemNote":"","meaning":"小巷。","hasHint":false,"hint":"","accept":["小巷。","窄小的街道","小巷子","巷子","狹窄的街道","小街道"]},{"no":19,"stem":"一絲不「苟」","target":"苟","stemNote":"","meaning":"草率、隨便。","hasHint":false,"hint":"","accept":["草率、隨便。","草率","隨便","一點也不草率","馬虎","苟且"]},{"no":20,"stem":"風範","target":"風範","stemNote":"","meaning":"典範，模樣。","hasHint":false,"hint":"","accept":["典範，模樣。","典範","模樣","榜樣","模範","風度"]}]};
 var G = window.ZhushiGrader, PER = 5, MAX_TRIES = 3, AUTO_MS = 2200;
 var $ = function (id) { return document.getElementById(id); };
 var active = [], idx = 0, tries = 0, resolved = false, quizOn = false, wrongOnly = false, seat = '', results = {}, autoTimer = null, t0 = 0;
 var leaveCount = 0, leaveMs = 0, awayAt = 0, away = false, pasteCount = 0, logs = [];
+var uploadSent = false, attemptId = '', LEAVE_LIMIT = 3, PASS_SCORE = 70;
+
+function api(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (res, rej) {
+    if (!window.API_URL) { rej(new Error('未設定成績回傳網址')); return; }
+    fetch(window.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }), redirect: 'follow', credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok) res(j.result); else rej(new Error((j && j.error) || '伺服器錯誤')); })
+      .catch(rej);
+  });
+}
+function newAttemptId() {
+  try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+  return Date.now() + '-' + Math.random().toString(16).slice(2);
+}
+function reportBody(reason) {
+  var c = correctCount(), total = active.length;
+  var wrong = active.filter(function (it) { return !(results[it.no] && results[it.no].correct); }).map(function (it) {
+    return { no: it.no, stem: it.target || it.stem };
+  });
+  return {
+    seat: seat,
+    attemptId: attemptId,
+    score: wrongOnly ? Math.round(c / Math.max(1, total) * 100) : c * PER,
+    right: c,
+    total: total,
+    wrong: wrong,
+    leaveCount: leaveCount,
+    leaveMs: leaveMs,
+    paste: pasteCount,
+    logs: logs.slice(),
+    mode: wrongOnly ? 'wrong' : 'full',
+    durationSec: Math.max(0, Math.round((Date.now() - t0) / 1000)),
+    range: '國文二段註釋',
+    reason: reason || ''
+  };
+}
+function sendLeave(reason, useBeacon) {
+  if (!quizOn || uploadSent || !window.API_URL || !attemptId) return false;
+  uploadSent = true;
+  if (away) endAway();
+  var payload = JSON.stringify({ fn: reason === '重新開始' ? 'api_restart' : 'api_leave', args: [reportBody(reason)] });
+  var url = window.API_URL, sent = false;
+  try {
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload, keepalive: true, credentials: 'omit', redirect: 'follow' });
+    sent = true;
+  } catch (e) { sent = false; }
+  if (!sent && useBeacon && navigator.sendBeacon) {
+    try { sent = navigator.sendBeacon(url, new Blob([payload], { type: 'text/plain;charset=UTF-8' })); } catch (e) {}
+  }
+  return sent;
+}
+function uploadFinish() {
+  var box = $('saveState');
+  if (!window.API_URL) { if (box) box.textContent = ''; return; }
+  if (box) box.textContent = '成績上傳中…';
+  var body = reportBody('');
+  var tok = attemptId;
+  (function send(n) {
+    if (attemptId !== tok) return;
+    api('api_finish', body).then(function (r) {
+      uploadSent = true;
+      if (box) box.textContent = r && r.test ? '✅ 測試資料已上傳（第 ' + r.nth + ' 次作答）' : '✅ 成績已上傳（第 ' + r.nth + ' 次作答）';
+    }).catch(function (e) {
+      if (n < 3) setTimeout(function () { send(n + 1); }, 1500);
+      else if (box) box.innerHTML = '<span style="color:#e11d48">⚠️ 成績上傳失敗，請舉手告訴老師（' + esc(e && e.message || e) + '）</span>';
+    });
+  })(1);
+}
 var seedParam = new URLSearchParams(location.search).get('seed');
 var rng = seedParam ? mulberry32(Number(seedParam) || 1) : Math.random;
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -261,6 +333,8 @@ function begin(items, onlyWrong) {
   try { var f = document.documentElement.requestFullscreen; if (f) f.call(document.documentElement).catch(function () {}); } catch (e) {}
   active = shuffle(items); idx = 0; wrongOnly = onlyWrong; results = {}; quizOn = true; t0 = Date.now();
   leaveCount = 0; leaveMs = 0; away = false; pasteCount = 0; logs = [];
+  uploadSent = false; attemptId = newAttemptId();
+  if ($('saveState')) $('saveState').textContent = '';
   $('headerSeatBadge').textContent = '座號：' + seat; $('headerSeatBadge').classList.remove('hidden');
   $('listBtn').classList.add('hidden'); closeList();
   $('modeBadge').classList.toggle('hidden', !onlyWrong);
@@ -346,17 +420,20 @@ function summary() {
   window._wrongItems = sorted.filter(function (it) { return !(results[it.no] && results[it.no].correct); });
   $('retryWrongCount').textContent = window._wrongItems.length;
   $('retryWrongBtn').classList.toggle('hidden', !window._wrongItems.length);
+  uploadFinish();
 }
 function startWrongOnly() { if (window._wrongItems && window._wrongItems.length) begin(window._wrongItems, true); }
 function restartFull() { begin(BANK.items, false); }
 function askRestart() { if (quizOn) $('restartModal').classList.remove('hidden'); }
 function closeRestart() { $('restartModal').classList.add('hidden'); }
-function doRestart() { closeRestart(); clearAuto(); begin(BANK.items, false); }
+function doRestart() { closeRestart(); clearAuto(); sendLeave('重新開始', false); begin(BANK.items, false); }
 
 function curNo() { return active[idx] ? active[idx].no : '-'; }
 function hhmmss(d) { return [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (n) { return String(n).padStart(2, '0'); }).join(':'); }
 function startAway(reason) { if (!quizOn || away) return; away = true; awayAt = Date.now(); startAway.reason = reason; startAway.q = curNo(); }
-function endAway() { if (!away) return; away = false; var ms = Date.now() - awayAt; leaveCount++; leaveMs += ms; logs.push(hhmmss(new Date(awayAt)) + '・第 ' + startAway.q + ' 題・' + startAway.reason + '・' + (ms / 1000).toFixed(1) + ' 秒'); }
+function endAway() { if (!away) return; away = false; var ms = Date.now() - awayAt; leaveCount++; leaveMs += ms; logs.push(hhmmss(new Date(awayAt)) + '・第 ' + startAway.q + ' 題・' + startAway.reason + '・' + (ms / 1000).toFixed(1) + ' 秒');
+  if (quizOn && !uploadSent && leaveCount > LEAVE_LIMIT) sendLeave('超過離開上限', false);
+}
 document.addEventListener('visibilitychange', function () { if (!quizOn) return; if (document.hidden) startAway('切換分頁 / 切換其他 App'); else endAway(); });
 window.addEventListener('blur', function () { if (quizOn && !document.hidden) startAway('視窗失焦 / 下拉通知欄'); });
 window.addEventListener('focus', function () { if (quizOn && !document.hidden) endAway(); });
@@ -370,6 +447,8 @@ function pasteBlocked() { pasteCount++; var b = $('pasteWarn'); b.classList.remo
   document.addEventListener('contextmenu', function (e) { if (quizOn) e.preventDefault(); });
   ['copy', 'cut'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (quizOn) e.preventDefault(); }); });
 })();
+window.addEventListener('pagehide', function () { sendLeave('關閉或離開頁面', true); });
+window.addEventListener('beforeunload', function () { sendLeave('關閉或離開頁面', true); });
 $('seatInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') startQuiz(); });
 $('startTotal').textContent = BANK.items.length;
 </script>
