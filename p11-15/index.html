@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>2000 單字小卷｜防作弊互動拼字測驗</title>
-<!-- v11 ranges: P.3-10 ⑤ + P.11-15 ③ + P.16-20 ④ + 全範圍亂數 20/30/40 -->
+<!-- v12 ranges: P.3-10 ⑤ + P.11-15 ③ + P.16-20 ④ + 三段 P.26-30 ② + 全範圍亂數 20/30/40 -->
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -151,6 +151,7 @@ footer{text-align:center;font-size:.72rem;color:#94a3b8;padding:1rem}
     <button type="button" class="rtab" data-range="5" id="tabRange5" onclick="selectRange('5')">P.3–10 ⑤</button>
     <button type="button" class="rtab" data-range="3" id="tabRange3" onclick="selectRange('3')">P.11–15 ③</button>
     <button type="button" class="rtab on" data-range="4" id="tabRange4" onclick="selectRange('4')">P.16–20 ④</button>
+    <button type="button" class="rtab" data-range="S3-2" id="tabRangeS3-2" onclick="selectRange('S3-2')">三段 P.26–30 ②</button>
   </div>
   <div id="randTabs" class="randbar" role="tablist" aria-label="全範圍亂數出題">
     <span class="randlab">全範圍亂數</span>
@@ -378,6 +379,7 @@ function toggleSpeechRate() {
   else { speechRate = 1.0; $('speedLabel').textContent = '1.0x 正常'; }
   if (BOOT.autoSpeak === true && isQuizActive && !isQuestionResolved) speakCurrentWord(false);
 }
+function posTag(p) { return p ? '<span class="pos">' + esc(p) + '</span>' : ''; }
 function setWordListButtonVisibility(v) { var b = $('wordListBtn'); b.style.display = v ? '' : 'none'; b.classList.toggle('hidden', !v); }
 function clearAutoAdvanceTimer() { if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; } }
 function toast(t) { var b = $('busy'); b.textContent = t; b.classList.remove('hidden'); clearTimeout(toast._t); toast._t = setTimeout(function () { b.classList.add('hidden'); }, 2500); }
@@ -503,7 +505,8 @@ function rangeList() {
   var units = (BOOT.ranges && BOOT.ranges.length) ? BOOT.ranges : [
     { id: '5', label: 'P.3–10 ⑤', title: '2000 單字小卷 (二段 P.3–10)', total: 20, perScore: 5, bonus: 0 },
     { id: '3', label: 'P.11–15 ③', title: '2000 單字小卷 (二段 P.11–15)', total: 19, perScore: 5, bonus: 5 },
-    { id: '4', label: 'P.16–20 ④', title: '2000 單字小卷 (二段 P.16–20)', total: 20, perScore: 5, bonus: 0 }
+    { id: '4', label: 'P.16–20 ④', title: '2000 單字小卷 (二段 P.16–20)', total: 20, perScore: 5, bonus: 0 },
+    { id: 'S3-2', label: '三段 P.26–30 ②', title: '2000 單字小卷 (三段 P.26–30)', total: 20, perScore: 5, bonus: 0 }
   ];
   var rands = (BOOT.randomRanges && BOOT.randomRanges.length) ? BOOT.randomRanges : [
     { id: 'all20', label: '全範圍亂數20', title: '2000 單字小卷（全範圍亂數 20 題）', total: 20, perScore: 5, bonus: 0, random: true },
@@ -532,7 +535,8 @@ function applyRangeUI() {
   if ($('startTotal')) $('startTotal').textContent = r.total;
   if ($('startSub')) {
     if (r.random || isRandomRange(r.id)) {
-      $('startSub').innerHTML = '從三個範圍共 60 題中隨機抽出 <span id="startTotal">' + r.total + '</span> 題（百分制，每題 100/' + r.total + ' 分，滿分 100 分，70 分及格）';
+      var units = rangeList().filter(function (x) { return !x.random; });
+      $('startSub').innerHTML = '從 ' + units.length + ' 個範圍共 ' + units.reduce(function (a, x) { return a + x.total; }, 0) + ' 題中隨機抽出 <span id="startTotal">' + r.total + '</span> 題（百分制，每題 100/' + r.total + ' 分，滿分 100 分，70 分及格）';
     } else if (BONUS > 0) {
       $('startSub').innerHTML = '共 <span id="startTotal">' + r.total + '</span> 題拼字測驗 ＋ 第 20 題送分 ' + BONUS + ' 分（滿分 100 分）';
     } else {
@@ -730,10 +734,13 @@ function resolve(rv, kind) {
   ['clearInputBtn', 'inputActions', 'giveUpRow', 'firstLastHintContainer', 'autoAdvanceBarWrap'].forEach(function (id) { $(id).classList.add('hidden'); });
   var fa = $('feedbackArea'); fa.classList.remove('hidden');
   var isLast = currentIndex === activeQuestions.length - 1;
-  if (kind === 'giveup') { fa.className = 'fb info'; $('feedbackIcon').textContent = '📖'; $('feedbackTitle').textContent = '正確拼法為：' + rv.word; $('feedbackSubtitle').textContent = '這題算答錯、已列入錯題清單。記住拼法與例句後，按「下一題」繼續'; }
+  if (kind === 'giveup') { fa.className = 'fb info'; $('feedbackIcon').textContent = '📖'; $('feedbackTitle').textContent = '正確拼法為：' + rv.word; $('feedbackSubtitle').textContent = '這題算答錯、已列入錯題清單。記住拼法' + (rv.exEn ? '與例句' : '') + '後，按「下一題」繼續'; }
   else { fa.className = 'fb ng'; $('feedbackIcon').textContent = '⏭️'; $('feedbackTitle').textContent = '已答錯 ' + MAX_ATTEMPTS + ' 次，正確拼法為：' + rv.word; $('feedbackSubtitle').textContent = '這題判定答錯、已列入錯題清單。記住拼法後，按「' + (isLast ? '查看測驗成績' : '下一題') + '」繼續'; }
   $('fbWord').textContent = rv.word; $('fbPhonetic').textContent = rv.ipa; $('fbPos').textContent = rv.pos; $('fbChinese').textContent = rv.zh;
-  $('fbSentenceEn').textContent = rv.exEn; $('fbSentenceZh').textContent = rv.exZh; $('exampleBox').classList.remove('hidden');
+  $('fbSentenceEn').textContent = rv.exEn; $('fbSentenceZh').textContent = rv.exZh;
+  $('fbPos').classList.toggle('hidden', !rv.pos); $('fbSentenceEn').parentNode.classList.toggle('hidden', !rv.exEn); $('fbSentenceZh').classList.toggle('hidden', !rv.exZh);
+  document.querySelector('#exampleBox .exhead').style.cssText = rv.exEn ? '' : 'border-bottom:0;padding-bottom:0;margin-bottom:0';
+  $('exampleBox').classList.remove('hidden');
   $('nextBtnText').textContent = isLast ? '查看測驗成績' : '下一題';
   $('nextBtn').classList.remove('hidden');
   updateScoreAndProgress();
@@ -814,12 +821,12 @@ function renderResult(r) {
       var yours = (w.answers && w.answers.length) ? w.answers.map(function (a) { return '<s>' + esc(a) + '</s>'; }).join('、') : '';
       if (w.gaveUp) yours = (yours ? yours + '、' : '') + '（這題我不會）';
       return '<div class="wrongitem"><div style="display:flex;justify-content:space-between;gap:.5rem;align-items:center"><div>' +
-        '<span class="mbadge bad">#' + w.id + '</span> <span style="font-size:.85rem;font-weight:700;color:#334155">' + esc(w.zh) + '</span><span class="pos">' + esc(w.pos) + '</span>' +
+        '<span class="mbadge bad">#' + w.id + '</span> <span style="font-size:.85rem;font-weight:700;color:#334155">' + esc(w.zh) + '</span>' + posTag(w.pos) +
         '<div style="margin-top:.2rem"><span class="muted" style="font-size:.75rem">正確拼字</span><div class="bigword">' + esc(w.word) + ' <span class="ipa" style="font-family:inherit;letter-spacing:0">' + esc(w.ipa) + '</span></div></div>' +
         '<div class="yours">你的作答：' + (yours || '（未作答）') + '</div></div>' +
         '<button class="sbtn" type="button" onclick="speakText(window._wrong[' + i + '].word)">🔊 發音</button></div>' +
-        '<div class="sen" style="margin-top:.45rem"><p style="font-size:.9rem">' + esc(w.exEn) + '</p><button class="sbtn" type="button" onclick="speakText(window._wrong[' + i + '].exEn,Math.max(0.8,speechRate))" title="朗讀例句">🔊 例句</button></div>' +
-        '<p class="senzh">' + esc(w.exZh) + '</p><span class="redpen">✍️ 紅筆把「' + esc(w.word) + '」寫 3 遍</span></div>';
+        (w.exEn ? '<div class="sen" style="margin-top:.45rem"><p style="font-size:.9rem">' + esc(w.exEn) + '</p><button class="sbtn" type="button" onclick="speakText(window._wrong[' + i + '].exEn,Math.max(0.8,speechRate))" title="朗讀例句">🔊 例句</button></div>' +
+        '<p class="senzh">' + esc(w.exZh) + '</p>' : '') + '<span class="redpen">✍️ 紅筆把「' + esc(w.word) + '」寫 3 遍</span></div>';
     }).join('');
   } else { $('perfectBanner').classList.remove('hidden'); $('trophyIcon').textContent = '🏆'; }
 }
@@ -847,10 +854,10 @@ function renderWordList(list) {
     var g = q.srcLabel || '';
     if (g && g !== lastGroup) { html += '<div class="wgroup">' + esc(g) + '</div>'; lastGroup = g; }
     var num = (q.srcId != null ? q.srcId : q.id);
-    html += '<div class="witem"><div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem"><div><span class="wnum">' + esc(String(num)) + '</span><b style="font-size:1.1rem">' + esc(q.word) + '</b><span class="ipa wlipa">KK ' + esc(q.ipa) + '</span><span class="pos">' + esc(q.pos) + '</span></div>' +
+    html += '<div class="witem"><div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem"><div><span class="wnum">' + esc(String(num)) + '</span><b style="font-size:1.1rem">' + esc(q.word) + '</b><span class="ipa wlipa">KK ' + esc(q.ipa) + '</span>' + posTag(q.pos) + '</div>' +
       '<button class="sbtn" type="button" onclick="speakText(window._wl[' + i + '].word)">🔊 單字</button></div>' +
       '<div style="font-weight:800;color:#312e81;font-size:.88rem;margin:.2rem 0 0 1.8rem">' + esc(q.zh) + '</div>' +
-      '<div class="sen" style="margin-left:1.8rem;font-size:.8rem"><div><p style="font-weight:600;color:#334155">' + esc(q.exEn) + '</p><p class="senzh" style="margin:0">' + esc(q.exZh) + '</p></div><button class="sbtn" type="button" onclick="speakText(window._wl[' + i + '].exEn,Math.max(0.8,speechRate))">🔊</button></div></div>';
+      (q.exEn ? '<div class="sen" style="margin-left:1.8rem;font-size:.8rem"><div><p style="font-weight:600;color:#334155">' + esc(q.exEn) + '</p><p class="senzh" style="margin:0">' + esc(q.exZh) + '</p></div><button class="sbtn" type="button" onclick="speakText(window._wl[' + i + '].exEn,Math.max(0.8,speechRate))">🔊</button></div>' : '') + '</div>';
   });
   if (BONUS > 0 && !isRandomRange(selectedRange)) html += '<div class="witem okbanner" style="margin-top:.6rem"><span class="wnum" style="background:#059669;color:#fff">20</span>送分題（自動計入 +' + BONUS + ' 分）・滿分 100 分</div>';
   $('wordListContainer').innerHTML = html;
